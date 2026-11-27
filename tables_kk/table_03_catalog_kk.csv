@@ -1,0 +1,15 @@
+﻿Атауы,Түрі,Файл,Дерек
+"Жеке модельдер, индекстер және ансамбльдер",Кесте,tables_kk/table_03_comparison_kk.xlsx,tables_kk/table_03_comparison_kk.csv
+Ішкі бағалар мен 95% сенім аралықтары,Кесте,tables_kk/table_03_bootstrap_ci_kk.xlsx,tables_kk/table_03_bootstrap_ci_kk.csv
+Бірдей оқытудағы индекстердің қосымша әсері,Кесте,tables_kk/table_03_matched_fe_ablation_kk.xlsx,tables_kk/table_03_matched_fe_ablation_kk.csv
+Тексеруге жіберу режимдері,Кесте,tables_kk/table_03_thresholds_kk.xlsx,tables_kk/table_03_thresholds_kk.csv
+Клиникалық топтардағы тұрақтылық,Кесте,tables_kk/table_03_subgroups_kk.xlsx,tables_kk/table_03_subgroups_kk.csv
+Контурлардың нақты белгілері,Кесте,tables_kk/table_03_features_kk.xlsx,tables_kk/table_03_features_kk.csv
+Ішкі деректе таңдалған модельдер мен калибрлеу,Кесте,tables_kk/table_03_frozen_choices_kk.xlsx,tables_kk/table_03_frozen_choices_kk.csv
+Клиникалық индекстер мен ансамбльдердің әсері,Сурет,figures_kk/fig_03_ablation_fe_comparison_kk.png,figures_kk/fig_03_ablation_fe_comparison_kk_data.csv
+Ансамбльдердің ішкі тексеру қисықтары,Сурет,figures_kk/fig_03_pr_roc_ensembles_kk.png,figures_kk/fig_03_pr_roc_ensembles_kk_data.csv
+Ықтималдықтарды калибрлеу,Сурет,figures_kk/fig_03_calibration_reliability_kk.png,figures_kk/fig_03_calibration_reliability_kk_data.csv
+Клиникалық топтардағы тұрақтылық,Сурет,figures_kk/fig_03_subgroup_robustness_kk.png,figures_kk/fig_03_subgroup_robustness_kk_data.csv
+Кеңейтілген ансамбльді түсіндіру: шағын OOF үлгісі,Сурет,figures_kk/fig_03_shap_summary_extended_fe_kk.png,figures_kk/fig_03_shap_summary_extended_fe_kk_data.csv
+Ансамбльдегі белгілер үлесі,Кесте,tables_kk/table_03_shap_kk.xlsx,tables_kk/table_03_shap_kk.csv
+Альбуминурия деңгейлеріндегі сезімталдық,Кесте,tables_kk/table_03_acr_bands_kk.xlsx,tables_kk/table_03_acr_bands_kk.csv

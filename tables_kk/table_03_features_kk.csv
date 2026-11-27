@@ -1,0 +1,4 @@
+﻿Жиын,Индекстерге дейін,Қосылған индекстер
+Негізгі,"age_years, sex_female, bmi_kg_m2, sbp_mean_mmhg, dbp_mean_mmhg",pulse_pressure
+ЖҚА,"age_years, sex_female, bmi_kg_m2, sbp_mean_mmhg, dbp_mean_mmhg, hgb_g_l, rbc_10e12_l, wbc_10e9_l, plt_10e9_l, hct_pct, mcv_fl, mch_pg, rdw_pct","pulse_pressure, NLR, PLR, SII"
+Кеңейтілген,"age_years, sex_female, bmi_kg_m2, sbp_mean_mmhg, dbp_mean_mmhg, hgb_g_l, rbc_10e12_l, wbc_10e9_l, plt_10e9_l, hct_pct, mcv_fl, mch_pg, rdw_pct, hba1c_pct, glucose_mmol_l, total_chol_mmol_l, triglycerides_mmol_l, serum_albumin_g_l","pulse_pressure, NLR, PLR, SII, TyG"

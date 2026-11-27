@@ -1,0 +1,13 @@
+﻿Атауы,Түрі,Файл,Дерек
+Когорта құрамы мен көрсеткіштерінің уақыттық өзгерісі,Кесте,tables_kk/table_05_external_cohort_shift_kk.xlsx,tables_kk/table_05_external_cohort_shift_kk.csv
+Уақыттық сыртқы тексеру: метрикалар және 95% ДИ,Кесте,tables_kk/table_05_external_metrics_kk.xlsx,tables_kk/table_05_external_metrics_kk.csv
+Әдіс шкаласы мен таңдама салмақтарына сезімталдық,Кесте,tables_kk/table_05_sensitivity_harmonization_weights_kk.xlsx,tables_kk/table_05_sensitivity_harmonization_weights_kk.csv
+Өзгеріссіз шектердің сыртқы тасымалдануы,Кесте,tables_kk/table_05_frozen_thresholds_transfer_kk.xlsx,tables_kk/table_05_frozen_thresholds_transfer_kk.csv
+Сыртқы клиникалық топтардағы тұрақтылық,Кесте,tables_kk/table_05_external_subgroups_kk.xlsx,tables_kk/table_05_external_subgroups_kk.csv
+Suzgi AI жобасының бес кезеңдік қорытындысы,Кесте,tables_kk/table_05_master_project_summary_kk.xlsx,tables_kk/table_05_master_project_summary_kk.csv
+Уақыт бойынша тасымалдану: ішкі және сыртқы тексеру,Сурет,figures_kk/fig_05_internal_vs_external_kk.png,figures_kk/fig_05_internal_vs_external_kk_data.csv
+NHANES 2021–2023: сыртқы ажырату қабілеті,Сурет,figures_kk/fig_05_external_pr_roc_kk.png,figures_kk/fig_05_external_pr_roc_kk_data.csv
+Сыртқы калибрлеу: модельдер қайта бапталмады,Сурет,figures_kk/fig_05_external_calibration_kk.png,figures_kk/fig_05_external_calibration_kk_data.csv
+Сыртқы шешім қисығы: пайда–зиян арақатынасының сценарийі,Сурет,figures_kk/fig_05_decision_curve_external_kk.png,figures_kk/fig_05_decision_curve_external_kk_data.csv
+Кеңейтілген контур: сыртқы клиникалық топтар,Сурет,figures_kk/fig_05_external_subgroups_kk.png,figures_kk/fig_05_external_subgroups_kk_data.csv
+Suzgi AI: екі зерттеу модулі және олардың тексеруі,Сурет,figures_kk/fig_05_suzgi_ai_full_architecture_kk.png,figures_kk/fig_05_suzgi_ai_full_architecture_kk_data.csv

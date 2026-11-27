@@ -1,0 +1,31 @@
+﻿Мақсат,Жиын,Сыртқы фолд,Таңдалған модель,Үздік ансамбль,Калибрлеу
+A: жалпы зертханалық белгі,Негізгі,0,Салмақталған араластыру,Салмақталған араластыру,sigmoid
+A: жалпы зертханалық белгі,Негізгі,1,XGBoost,Салмақталған араластыру,isotonic
+A: жалпы зертханалық белгі,Негізгі,2,XGBoost,Салмақталған араластыру,isotonic
+A: жалпы зертханалық белгі,Негізгі,3,Салмақталған араластыру,OOF Stacking C=1,isotonic
+A: жалпы зертханалық белгі,Негізгі,4,XGBoost,Салмақталған араластыру,sigmoid
+A: жалпы зертханалық белгі,ЖҚА,0,GradientBoosting,OOF Stacking C=1,sigmoid
+A: жалпы зертханалық белгі,ЖҚА,1,OOF Stacking C=1,OOF Stacking C=1,sigmoid
+A: жалпы зертханалық белгі,ЖҚА,2,Индекстерсіз салыстырмалы модель,OOF Stacking C=1,sigmoid
+A: жалпы зертханалық белгі,ЖҚА,3,OOF Stacking C=1,OOF Stacking C=1,sigmoid
+A: жалпы зертханалық белгі,ЖҚА,4,GradientBoosting,Салмақталған араластыру,sigmoid
+A: жалпы зертханалық белгі,Кеңейтілген,0,XGBoost,OOF Stacking C=1,isotonic
+A: жалпы зертханалық белгі,Кеңейтілген,1,XGBoost,OOF Stacking C=1,isotonic
+A: жалпы зертханалық белгі,Кеңейтілген,2,LightGBM,OOF Stacking C=1,sigmoid
+A: жалпы зертханалық белгі,Кеңейтілген,3,OOF Stacking C=1,OOF Stacking C=1,isotonic
+A: жалпы зертханалық белгі,Кеңейтілген,4,OOF Stacking C=1,OOF Stacking C=1,sigmoid
+B: альбуминурия,Негізгі,0,Индекстерсіз салыстырмалы модель,Салмақталған араластыру,sigmoid
+B: альбуминурия,Негізгі,1,Салмақталған араластыру,Салмақталған араластыру,sigmoid
+B: альбуминурия,Негізгі,2,LogisticRegression,OOF Stacking C=1,sigmoid
+B: альбуминурия,Негізгі,3,Салмақталған араластыру,Салмақталған араластыру,sigmoid
+B: альбуминурия,Негізгі,4,ExtraTrees,OOF Stacking C=1,sigmoid
+B: альбуминурия,ЖҚА,0,LogisticRegression,OOF Stacking C=1,sigmoid
+B: альбуминурия,ЖҚА,1,ExtraTrees,OOF Stacking C=1,sigmoid
+B: альбуминурия,ЖҚА,2,ExtraTrees,OOF Stacking C=1,sigmoid
+B: альбуминурия,ЖҚА,3,CatBoost,OOF Stacking C=0.1,sigmoid
+B: альбуминурия,ЖҚА,4,OOF Stacking C=1,OOF Stacking C=1,sigmoid
+B: альбуминурия,Кеңейтілген,0,Индекстерсіз салыстырмалы модель,OOF Stacking C=1,isotonic
+B: альбуминурия,Кеңейтілген,1,Индекстерсіз салыстырмалы модель,OOF Stacking C=1,sigmoid
+B: альбуминурия,Кеңейтілген,2,CatBoost,OOF Stacking C=1,isotonic
+B: альбуминурия,Кеңейтілген,3,XGBoost,Салмақталған араластыру,sigmoid
+B: альбуминурия,Кеңейтілген,4,Индекстерсіз салыстырмалы модель,Салмақталған араластыру,sigmoid

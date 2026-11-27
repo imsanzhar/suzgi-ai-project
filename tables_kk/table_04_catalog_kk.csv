@@ -1,0 +1,15 @@
+﻿Атауы,Түрі,Файл,Дерек
+CKD-ROUTE когорты және бастапқы көрсеткіштер,Кесте,tables_kk/table_04_cohort_summary_kk.xlsx,tables_kk/table_04_cohort_summary_kk.csv
+"Модельдерді салыстыру: OOF, IPCW және 95% ДИ",Кесте,tables_kk/table_04_model_comparison_kk.xlsx,tables_kk/table_04_model_comparison_kk.csv
+Бірдей конфигурациядағы клиникалық индекстің әсері,Кесте,tables_kk/table_04_ablation_kk.xlsx,tables_kk/table_04_ablation_kk.csv
+Үш тәуекел тобы: Аален–Йохансеннің 24 айлық бағасы,Кесте,tables_kk/table_04_risk_groups_kk.xlsx,tables_kk/table_04_risk_groups_kk.csv
+Нефрологтың жұмыс шектері (тек train-де таңдалған),Кесте,tables_kk/table_04_clinical_thresholds_kk.xlsx,tables_kk/table_04_clinical_thresholds_kk.csv
+Клиникалық топтардағы тұрақтылық,Кесте,tables_kk/table_04_subgroups_kk.xlsx,tables_kk/table_04_subgroups_kk.csv
+Оқиға мерзімінің анықтамасына сезімталдық,Кесте,tables_kk/table_04_time_sensitivity_kk.xlsx,tables_kk/table_04_time_sensitivity_kk.csv
+"24 айлық болжам: модельдер, индекстер және ансамбльдер",Сурет,figures_kk/fig_04_model_comparison_fe_kk.png,figures_kk/fig_04_model_comparison_fe_kk_data.csv
+24 айлық үдеу қаупінің OOF тексеруі,Сурет,figures_kk/fig_04_pr_roc_curves_kk.png,figures_kk/fig_04_pr_roc_curves_kk_data.csv
+Прогрессия қаупін калибрлеу,Сурет,figures_kk/fig_04_calibration_kk.png,figures_kk/fig_04_calibration_kk_data.csv
+Оқытуда бекітілген шектер бойынша үш тәуекел тобы,Сурет,figures_kk/fig_04_risk_stratification_kk.png,figures_kk/fig_04_risk_stratification_kk_data.csv
+Толық контур: клиникалық топтардағы OOF тұрақтылық,Сурет,figures_kk/fig_04_subgroup_robustness_kk.png,figures_kk/fig_04_subgroup_robustness_kk_data.csv
+Бастапқы факторлардың нақты калибрленген модельге үлесі,Сурет,figures_kk/fig_04_shap_progression_kk.png,figures_kk/fig_04_shap_progression_kk_data.csv
+Бастапқы белгілердің 24 айлық қауіпке SHAP үлесі,Кесте,tables_kk/table_04_shap_kk.xlsx,tables_kk/table_04_shap_kk.csv
