@@ -1,0 +1,37 @@
+﻿target,feature,feature_kk,mean_abs_shap,perm_pr_auc_drop,model
+target_a_signal,age_years,Жасы (жыл),0.5499,0.14888,CatBoost
+target_a_signal,hba1c_pct,HbA1c (%),0.25248,0.05446,CatBoost
+target_a_signal,sbp_mean_mmhg,САҚ / SBP,0.15252,0.01731,CatBoost
+target_a_signal,rdw_pct,RDW,0.14397,0.00581,CatBoost
+target_a_signal,wbc_10e9_l,Лейкоциттер (WBC),0.09842,0.00593,CatBoost
+target_a_signal,glucose_mmol_l,Глюкоза (ммоль/л),0.09681,0.00876,CatBoost
+target_a_signal,rbc_10e12_l,Эритроциттер (RBC),0.0859,0.01499,CatBoost
+target_a_signal,triglycerides_mmol_l,Триглицеридтер,0.07655,0.00877,CatBoost
+target_a_signal,total_chol_mmol_l,Холестерин,0.07406,0.00141,CatBoost
+target_a_signal,hct_pct,Гематокрит (HCT),0.06682,0.00593,CatBoost
+target_a_signal,bmi_kg_m2,ДСИ / BMI,0.05696,0.00154,CatBoost
+target_a_signal,plt_10e9_l,Тромбоциттер (PLT),0.05153,0.00392,CatBoost
+target_a_signal,hgb_g_l,Гемоглобин (HGB),0.05053,0.00429,CatBoost
+target_a_signal,dbp_mean_mmhg,ДАҚ / DBP,0.04248,0.00119,CatBoost
+target_a_signal,serum_albumin_g_l,Қан альбумині,0.03725,0.0028,CatBoost
+target_a_signal,mcv_fl,MCV,0.02218,0.00011,CatBoost
+target_a_signal,sex_female,Жынысы (әйел),0.01587,-5e-05,CatBoost
+target_a_signal,mch_pg,MCH,0.00845,-0.0003,CatBoost
+target_b_acr30,hba1c_pct,HbA1c (%),0.31534,0.1079,XGBoost
+target_b_acr30,sbp_mean_mmhg,САҚ / SBP,0.25021,0.04754,XGBoost
+target_b_acr30,age_years,Жасы (жыл),0.19248,0.02595,XGBoost
+target_b_acr30,rdw_pct,RDW,0.13917,0.00569,XGBoost
+target_b_acr30,glucose_mmol_l,Глюкоза (ммоль/л),0.13607,0.01434,XGBoost
+target_b_acr30,wbc_10e9_l,Лейкоциттер (WBC),0.11683,0.00695,XGBoost
+target_b_acr30,bmi_kg_m2,ДСИ / BMI,0.07741,0.0084,XGBoost
+target_b_acr30,total_chol_mmol_l,Холестерин,0.07248,0.00538,XGBoost
+target_b_acr30,rbc_10e12_l,Эритроциттер (RBC),0.0601,0.00753,XGBoost
+target_b_acr30,triglycerides_mmol_l,Триглицеридтер,0.05602,0.00344,XGBoost
+target_b_acr30,hct_pct,Гематокрит (HCT),0.04892,0.0039,XGBoost
+target_b_acr30,serum_albumin_g_l,Қан альбумині,0.04161,0.00542,XGBoost
+target_b_acr30,dbp_mean_mmhg,ДАҚ / DBP,0.03694,0.00021,XGBoost
+target_b_acr30,mcv_fl,MCV,0.03082,0.00288,XGBoost
+target_b_acr30,hgb_g_l,Гемоглобин (HGB),0.02187,0.00092,XGBoost
+target_b_acr30,plt_10e9_l,Тромбоциттер (PLT),0.01996,-0.00156,XGBoost
+target_b_acr30,mch_pg,MCH,0.01575,0.00049,XGBoost
+target_b_acr30,sex_female,Жынысы (әйел),0.00165,0.00018,XGBoost
