@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f4c81"><title>Suzgi AI · Models</title>
+<link rel="icon" href="/static/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/style.css"><link rel="stylesheet" href="/static/css/models.css">
+<script defer src="/static/js/i18n.js"></script><script defer src="/static/js/models.js"></script>
+</head>
+<body class="models-page">
+<header class="models-header"><div class="models-container models-nav"><a class="brand" href="/" aria-label="Suzgi AI"><img src="/static/assets/logo.svg" alt="" width="42" height="42"><span>Suzgi<span class="brand-ai"> AI</span><small>NEPHROPREDICT</small></span></a><div class="models-nav-right"><a class="models-home" href="/" data-i18n="models_back"></a><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="kk" aria-pressed="true">ҚАЗ</button><button type="button" data-lang="ru" aria-pressed="false">РУС</button><button type="button" data-lang="en" aria-pressed="false">ENG</button></div></div></div></header>
+<main class="models-container models-main">
+<div class="models-heading"><h1 data-i18n="models_page_title"></h1><span id="ready" class="models-status" role="status"></span></div>
+<div class="models-tabs" role="tablist"><button type="button" role="tab" id="model-tab-screening" data-model="screening" aria-selected="true" aria-controls="model-workspace" data-i18n="screening_title"></button><button type="button" role="tab" id="model-tab-progression" data-model="progression" aria-selected="false" aria-controls="model-workspace" data-i18n="progression_title"></button></div>
+<div id="model-workspace" class="models-workspace" role="tabpanel" aria-labelledby="model-tab-screening"><section class="models-input"><form id="manual-form"><div class="models-input-top"><h2 data-i18n="models_manual"></h2><label class="models-contour"><span class="visually-hidden" data-i18n="choose_contour"></span><select id="profile" required aria-label="Profile" data-i18n-aria="choose_contour"></select></label></div><div id="manual-fields" class="model-fields"></div><div id="manual-error" class="models-error" role="alert" hidden></div><div class="models-actions"><button id="calculate" class="button" type="submit" disabled data-i18n="calculate"></button><button id="clear-values" class="models-clear" type="button" data-i18n="models_clear"></button></div></form></section><aside class="models-output"><h2 data-i18n="models_result"></h2><div id="manual-result" aria-live="polite"><div class="models-placeholder">—</div></div></aside></div>
+<p class="models-disclaimer" data-i18n="disclaimer"></p>
+</main>
+</body></html>

@@ -1,0 +1,117 @@
+project:
+  name: "Suzgi AI / NephroPredict"
+  stage: 2
+  random_state: 42
+  n_folds: 5
+  n_jobs_per_model: 4
+  n_bootstrap: 1000
+
+paths:
+  dev_data_csv: "data/processed/nhanes_2017_2020_prepared.csv"
+  splits_csv: "splits/nhanes_2017_2020_folds.csv"
+  stage_01_protocol_json: "outputs/stage_01/protocol_locked.json"
+  stage_01_status_json: "stage_status.json"
+  models_dir: "models/stage_02"
+  outputs_dir: "outputs/stage_02"
+  oof_dir: "outputs/stage_02/oof_predictions"
+  figures_dir: "figures_kk"
+  tables_dir: "tables_kk"
+  reports_dir: "reports"
+  logs_dir: "logs"
+  feedback_zip: "feedback/TO_SEND_STAGE_02.zip"
+  status_json: "stage_status.json"
+
+targets:
+  target_a_signal:
+    label_ru: "A: Общий лабораторный сигнал (eGFR < 60 и/или ACR ≥ 30)"
+    label_kk: "A: Жалпы зертханалық белгі (eGFR < 60 және/немесе ACR ≥ 30)"
+  target_b_acr30:
+    label_ru: "B: Альбуминурия (ACR ≥ 30 мг/г)"
+    label_kk: "B: Альбуминурия (ACR ≥ 30 мг/г)"
+
+feature_sets:
+  basic:
+    label_kk: "Базалық"
+    features:
+      - "age_years"
+      - "sex_female"
+      - "bmi_kg_m2"
+      - "sbp_mean_mmhg"
+      - "dbp_mean_mmhg"
+  cbc:
+    label_kk: "ОАК"
+    features:
+      - "age_years"
+      - "sex_female"
+      - "bmi_kg_m2"
+      - "sbp_mean_mmhg"
+      - "dbp_mean_mmhg"
+      - "hgb_g_l"
+      - "rbc_10e12_l"
+      - "wbc_10e9_l"
+      - "plt_10e9_l"
+      - "hct_pct"
+      - "mcv_fl"
+      - "mch_pg"
+      - "rdw_pct"
+  extended:
+    label_kk: "Кеңейтілген"
+    features:
+      - "age_years"
+      - "sex_female"
+      - "bmi_kg_m2"
+      - "sbp_mean_mmhg"
+      - "dbp_mean_mmhg"
+      - "hgb_g_l"
+      - "rbc_10e12_l"
+      - "wbc_10e9_l"
+      - "plt_10e9_l"
+      - "hct_pct"
+      - "mcv_fl"
+      - "mch_pg"
+      - "rdw_pct"
+      - "hba1c_pct"
+      - "glucose_mmol_l"
+      - "total_chol_mmol_l"
+      - "triglycerides_mmol_l"
+      - "serum_albumin_g_l"
+
+reference_baseline:
+  age_sex_only:
+    label_kk: "Тек жас пен жыныс"
+    features:
+      - "age_years"
+      - "sex_female"
+
+models_benchmark:
+  - "LogisticRegression"
+  - "GaussianNB"
+  - "DecisionTree"
+  - "RandomForest"
+  - "ExtraTrees"
+  - "KNN"
+  - "SVM_RBF"
+  - "GradientBoosting"
+  - "CatBoost"
+  - "LightGBM"
+  - "XGBoost"
+  - "MLP"
+
+tuning:
+  top_k_per_task: 5
+  always_include:
+    - "LogisticRegression"
+    - "CatBoost"
+    - "LightGBM"
+    - "XGBoost"
+  n_trials: 16
+  timeout_seconds_per_study: 60
+
+thresholds:
+  fixed_probability: 0.50
+  target_high_sensitivity: 0.85
+  referral_rates: [0.10, 0.20]
+
+plotting:
+  dpi: 300
+  font_family: "DejaVu Sans"

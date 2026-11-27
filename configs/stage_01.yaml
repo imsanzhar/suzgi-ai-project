@@ -1,0 +1,176 @@
+project:
+  name: "Suzgi AI / NephroPredict"
+  stage: 1
+  random_state: 42
+  n_folds: 5
+  n_jobs_limit: 4
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  splits_dir: "splits"
+  models_dir: "models"
+  outputs_dir: "outputs/stage_01"
+  figures_dir: "figures_kk"
+  tables_dir: "tables_kk"
+  reports_dir: "reports"
+  logs_dir: "logs"
+  feedback_dir: "feedback"
+  feedback_zip: "feedback/TO_SEND_STAGE_01.zip"
+  status_json: "stage_status.json"
+
+sources:
+  nhanes_2017_2020:
+    subdir: "nhanes_2017_2020"
+    base_url: "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles"
+    cycle_page: "https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?Cycle=2017-2020"
+    files:
+      - "P_DEMO"
+      - "P_CBC"
+      - "P_BIOPRO"
+      - "P_ALB_CR"
+      - "P_BPXO"
+      - "P_BMX"
+      - "P_GHB"
+      - "P_DIQ"
+      - "P_BPQ"
+      - "P_KIQ_U"
+    weight_mec: "WTMECPRP"
+    weight_int: "WTINTPRP"
+    weight_phlebotomy: null
+    psu_col: "SDMVPSU"
+    strata_col: "SDMVSTRA"
+    bpq_med_col: "BPQ050A"
+
+  nhanes_2021_2023:
+    subdir: "nhanes_2021_2023"
+    base_url: "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles"
+    cycle_page: "https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?Cycle=2021-2023"
+    files:
+      - "DEMO_L"
+      - "CBC_L"
+      - "BIOPRO_L"
+      - "ALB_CR_L"
+      - "BPXO_L"
+      - "BMX_L"
+      - "GHB_L"
+      - "DIQ_L"
+      - "BPQ_L"
+      - "KIQ_U_L"
+    weight_mec: "WTMEC2YR"
+    weight_int: "WTINT2YR"
+    weight_phlebotomy: "WTPH2YR"
+    psu_col: "SDMVPSU"
+    strata_col: "SDMVSTRA"
+    bpq_med_col: "BPQ150"
+
+  ckd_route:
+    subdir: "ckd_route"
+    filename: "ROUTE_proteinuria_dataset.xlsx"
+    expected_size_bytes: 418552
+    expected_md5: "ebd447258828b54d6c137c81e545f540"
+    download_url: "https://datadryad.org/api/v2/versions/4930/download"
+    files_api_url: "https://datadryad.org/api/v2/versions/4930/files"
+    doi_url: "https://doi.org/10.5061/dryad.kq23s"
+    article_url: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0190493"
+
+download:
+  timeout_seconds: 60
+  max_retries: 3
+  retry_backoff_seconds: 3
+  force_redownload: false
+
+protocol:
+  min_age_years: 18
+  top_coded_age_years: 80
+  exclude_pregnant: true
+  exclude_dialysis_12m: true
+  egfr_formula: "CKD-EPI_2021_creatinine_race_free"
+  egfr_threshold: 60.0
+  acr_threshold: 30.0
+  acr_severe_threshold: 300.0
+  urine_albumin_harmonization:
+    primary_method: "cdc_backward_deming_2021_to_2017_fia"
+    backward_intercept: -1.643
+    backward_slope: 1.189
+    forward_intercept: 1.381
+    forward_slope: 0.8407
+    fia_llod_ug_ml: 0.30
+    fia_llod_fill_ug_ml: 0.21213203435596426
+    sensitivity_methods:
+      - "unadjusted_published_urdact"
+      - "cdc_forward_deming_2017_to_2021_lcmsms"
+  primary_selection_metric: "pr_auc"
+  secondary_metrics:
+    - "roc_auc"
+    - "brier_score"
+    - "log_loss"
+    - "calibration_slope_intercept"
+    - "sensitivity_specificity_ppv_npv"
+  referral_scenarios_pct: [10, 20]
+  target_high_sensitivity: 0.85
+
+feature_sets:
+  basic:
+    - "age_years"
+    - "sex_female"
+    - "bmi_kg_m2"
+    - "sbp_mean_mmhg"
+    - "dbp_mean_mmhg"
+  cbc:
+    - "age_years"
+    - "sex_female"
+    - "bmi_kg_m2"
+    - "sbp_mean_mmhg"
+    - "dbp_mean_mmhg"
+    - "hgb_g_l"
+    - "rbc_10e12_l"
+    - "wbc_10e9_l"
+    - "plt_10e9_l"
+    - "hct_pct"
+    - "mcv_fl"
+    - "mch_pg"
+    - "rdw_pct"
+  extended:
+    - "age_years"
+    - "sex_female"
+    - "bmi_kg_m2"
+    - "sbp_mean_mmhg"
+    - "dbp_mean_mmhg"
+    - "hgb_g_l"
+    - "rbc_10e12_l"
+    - "wbc_10e9_l"
+    - "plt_10e9_l"
+    - "hct_pct"
+    - "mcv_fl"
+    - "mch_pg"
+    - "rdw_pct"
+    - "hba1c_pct"
+    - "glucose_mmol_l"
+    - "total_chol_mmol_l"
+    - "triglycerides_mmol_l"
+    - "serum_albumin_g_l"
+
+forbidden_screening_predictors:
+  - "SEQN"
+  - "scr_mg_dl"
+  - "scr_umol_l"
+  - "egfr_ckdepi_2021"
+  - "urine_albumin_ug_ml"
+  - "urine_creatinine_mg_dl"
+  - "acr_published_mg_g"
+  - "acr_harmonized_mg_g"
+  - "self_reported_weak_kidneys"
+  - "dialysis_12m"
+  - "bun_mg_dl"
+  - "bun_mmol_l"
+  - "wtmec"
+  - "wtint"
+  - "wtph2yr"
+  - "sdmvpsu"
+  - "sdmvstra"
+
+plotting:
+  dpi: 300
+  font_family: "DejaVu Sans"
+  formats: ["png", "svg"]

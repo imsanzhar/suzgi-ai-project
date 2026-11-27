@@ -1,0 +1,513 @@
+{
+  "author": {
+    "name": {
+      "kk": "Ережепов Санжар Аманжолұлы",
+      "ru": "Ережепов Санжар Аманжолович",
+      "en": "Sanzhar Yerezhepov"
+    },
+    "age": 15,
+    "role": {
+      "kk": "Жоба авторы · 15 жас",
+      "ru": "Автор проекта · 15 лет",
+      "en": "Project author · age 15"
+    },
+    "photo": "/static/assets/photos/author_main.jpg",
+    "school": {
+      "kk": "Көкшетау қаласының Абай атындағы №3 «Дарын» облыстық мамандандырылған мектеп-интернаты, 10-сынып оқушысы.",
+      "ru": "Ученик 10-го класса областной специализированной школы-интерната №3 «Дарын» имени Абая, Кокшетау.",
+      "en": "Grade 10 student, Abai No. 3 Daryn Regional Specialized Boarding School, Kokshetau."
+    },
+    "supervisor": {
+      "kk": "Караманова Гулнур Максетовна · информатика пәнінің мұғалімі",
+      "ru": "Караманова Гулнур Максетовна · учитель информатики",
+      "en": "Karamanova Gulnur Maksetovna · computer science teacher"
+    },
+    "bio": {
+      "kk": "TUSIN AI-стартапының негізін қалаушы және CEO. Ым тіліне аудару технологиясын және медициналық деректерге арналған ML-жүйелерді (Suzgi AI) әзірлейді. Республикалық және халықаралық олимпиадалар мен ғылыми жобалар байқауларының жүлдегері.",
+      "ru": "Основатель и CEO AI-стартапа TUSIN. Разрабатывает технологии перевода на жестовый язык и ML-системы для медицинских данных (Suzgi AI). Призёр республиканских и международных олимпиад и конкурсов научных проектов.",
+      "en": "Founder and CEO of the AI startup TUSIN. Builds sign-language translation technology and ML systems for medical data (Suzgi AI). Winner and medalist of national and international olympiads and science competitions."
+    },
+    "tags": [
+      {
+        "kk": "ML әзірлеуші",
+        "ru": "ML-разработчик",
+        "en": "ML developer"
+      },
+      {
+        "kk": "TUSIN негізін қалаушы",
+        "ru": "Основатель TUSIN",
+        "en": "TUSIN founder"
+      },
+      {
+        "kk": "Олимпиада жүлдегері",
+        "ru": "Призёр олимпиад",
+        "en": "Olympiad medalist"
+      }
+    ]
+  },
+  "achievements": [
+    {
+      "photo": "/static/assets/photos/ach_tauelsizdik.jpg",
+      "tier": "national",
+      "featured": true,
+      "category": {
+        "kk": "Ұлттық грант · 2026",
+        "ru": "Национальный грант · 2026",
+        "en": "National grant · 2026"
+      },
+      "title": {
+        "kk": "«Тәуелсіздік ұрпақтары 2026» ұлттық грантының иегері — 1 000 000 ₸",
+        "ru": "Обладатель национального гранта «Тәуелсіздік ұрпақтары 2026» — 1 000 000 ₸",
+        "en": "Recipient of the Tauelsizdik Urpaktary 2026 national grant — ₸1,000,000"
+      },
+      "description": {
+        "kk": "«Ақпараттық технологиялар» бағыты бойынша 1 000 000 теңге көлеміндегі ұлттық грант иегері.",
+        "ru": "Обладатель национального гранта на сумму 1 000 000 тенге по направлению «Информационные технологии».",
+        "en": "Recipient of the 1,000,000 KZT national grant in the Information Technology track."
+      },
+      "year": 2026,
+      "verification": "author_supplied"
+    },
+    {
+      "photo": "/static/assets/photos/ach_olympiads.jpg",
+      "tier": "international",
+      "featured": true,
+      "category": {
+        "kk": "Халықаралық · III орын",
+        "ru": "Международный · III степень",
+        "en": "International · 3rd Degree"
+      },
+      "title": {
+        "kk": "INFOMATRIX ASIA 2026 — III дәрежелі диплом",
+        "ru": "INFOMATRIX ASIA 2026 — Диплом III степени",
+        "en": "INFOMATRIX ASIA 2026 — 3rd Degree Diploma"
+      },
+      "description": {
+        "kk": "INFOMATRIX ASIA 2026 Халықаралық компьютерлік жобалар байқауының қола жүлдегері.",
+        "ru": "Бронзовый призёр Международного конкурса компьютерных проектов INFOMATRIX ASIA 2026.",
+        "en": "Bronze medalist at the INFOMATRIX ASIA 2026 International Project Competition."
+      },
+      "year": 2026,
+      "verification": "author_supplied"
+    },
+    {
+      "photo": "/static/assets/photos/ach_astana_hub_2026.jpg",
+      "tier": "international",
+      "featured": true,
+      "category": {
+        "kk": "Digital Bridge 2026",
+        "ru": "Digital Bridge 2026",
+        "en": "Digital Bridge 2026"
+      },
+      "title": {
+        "kk": "Astana Hub Battle 2026 жартылай финалисті",
+        "ru": "Полуфиналист Astana Hub Battle 2026",
+        "en": "Astana Hub Battle 2026 Semifinalist"
+      },
+      "description": {
+        "kk": "AI & Digital Bridge 2026 аясында өткен Astana Hub Battle 2026 байқауының жартылай финалисті, Startup Alley-де Ақмола облысының өкілі.",
+        "ru": "Полуфиналист стартап-битвы Astana Hub Battle 2026 в рамках AI & Digital Bridge 2026, представитель Акмолинской области на Startup Alley.",
+        "en": "Semifinalist of Astana Hub Battle 2026 at AI & Digital Bridge 2026; represented Aqmola Region on Startup Alley."
+      },
+      "year": 2026,
+      "verification": "author_supplied"
+    },
+    {
+      "photo": "/static/assets/photos/ach_sia_2026.jpg",
+      "tier": "international",
+      "featured": false,
+      "category": {
+        "kk": "Халықаралық · Финалист",
+        "ru": "Международный · Финалист",
+        "en": "International · Finalist"
+      },
+      "title": {
+        "kk": "Social Impact Award Kazakhstan 2026 — финалист (Top-15)",
+        "ru": "Финалист Social Impact Award Kazakhstan 2026 (Top-15)",
+        "en": "Social Impact Award Kazakhstan 2026 finalist (Top-15)"
+      },
+      "description": {
+        "kk": "«Social Impact Award Kazakhstan 2026» әлеуметтік-технологиялық инкубациялық бағдарламасының финалисті (Top-15).",
+        "ru": "Финалист международной инкубационной программы «Social Impact Award Kazakhstan 2026» (Top-15).",
+        "en": "Finalist of the Social Impact Award Kazakhstan 2026 incubation program (Top-15)."
+      },
+      "year": 2026,
+      "verification": "author_supplied"
+    },
+    {
+      "photo": "/static/assets/photos/ach_startup_orda.jpg",
+      "tier": "regional",
+      "featured": false,
+      "category": {
+        "kk": "Жетістік",
+        "ru": "Достижение",
+        "en": "Achievement"
+      },
+      "title": {
+        "kk": "Startup Orda 2.0 Demo Day (Aqmola Hub, 2026) — 1-орын",
+        "ru": "1-е место на Startup Orda 2.0 Demo Day (Aqmola Hub, 2026)",
+        "en": "1st place at Startup Orda 2.0 Demo Day (Aqmola Hub, 2026)"
+      },
+      "description": {
+        "kk": "TUSIN жобасымен өңірлік инкубациялық бағдарламаның жеңімпазы.",
+        "ru": "Победитель региональной инкубационной программы с проектом TUSIN.",
+        "en": "Regional incubation program winner with TUSIN."
+      },
+      "year": 2026,
+      "verification": "author_supplied"
+    },
+    {
+      "photo": "/static/assets/photos/ach_jasskills.jpg",
+      "tier": "regional",
+      "featured": false,
+      "category": {
+        "kk": "Жетістік",
+        "ru": "Достижение",
+        "en": "Achievement"
+      },
+      "title": {
+        "kk": "JasSkills Aqmola 2026 — «Жасанды интеллект (AI) негіздері» бойынша 1-орын",
+        "ru": "1-е место на JasSkills Aqmola 2026 в компетенции «Основы искусственного интеллекта (AI)»",
+        "en": "1st place in Fundamentals of Artificial Intelligence (AI), JasSkills Aqmola 2026"
+      },
+      "description": {
+        "kk": "JasSkills Aqmola 2026 чемпионатының жеңімпазы.",
+        "ru": "Победитель чемпионата JasSkills Aqmola 2026.",
+        "en": "JasSkills Aqmola 2026 champion."
+      },
+      "year": 2026,
+      "verification": "author_supplied"
+    }
+  ],
+  "extra_achievements": [
+    {
+      "photo": "/static/assets/photos/ach_extra_1.jpg",
+      "tier": "regional",
+      "featured": false,
+      "category": {
+        "kk": "Жетістік",
+        "ru": "Достижение",
+        "en": "Achievement"
+      },
+      "title": {
+        "kk": "РҒЖБ облыстық кезеңі (2026–2027) — II дәрежелі диплом",
+        "ru": "Областной этап РКНП (2026–2027) — Диплом II степени",
+        "en": "Regional Science Competition (2026–2027) — 2nd Degree Diploma"
+      },
+      "description": {
+        "kk": "«Ақпараттық жүйелер мен технологиялар. Есептеу нейроғылымы» секциясы.",
+        "ru": "Секция «Информационные системы и технологии. Вычислительная нейронаука».",
+        "en": "Information Systems & Technologies. Computational Neuroscience section."
+      },
+      "year": 2026,
+      "verification": "author_supplied",
+      "enabled": true
+    },
+    {
+      "photo": "/static/assets/photos/ach_innotech.jpg",
+      "tier": "regional",
+      "featured": false,
+      "category": {
+        "kk": "Жетістік",
+        "ru": "Достижение",
+        "en": "Achievement"
+      },
+      "title": {
+        "kk": "Облыстық InnoTech байқауы — «Бағдарламалау» номинациясы бойынша 1-орын",
+        "ru": "1-е место областного конкурса «InnoTech» в номинации «Программирование»",
+        "en": "1st place in Programming at the regional InnoTech contest"
+      },
+      "description": {
+        "kk": "Облыстық бағдарламалау байқауының жеңімпазы.",
+        "ru": "Победитель областного конкурса программирования.",
+        "en": "Regional programming contest winner."
+      },
+      "year": 2026,
+      "verification": "author_supplied",
+      "enabled": true
+    },
+    {
+      "photo": "/static/assets/photos/ach_extra_2.jpg",
+      "tier": "national",
+      "featured": false,
+      "category": {
+        "kk": "Жетістік",
+        "ru": "Достижение",
+        "en": "Achievement"
+      },
+      "title": {
+        "kk": "Республикалық ҚБО (ЖМБ, 2026–2027) — III дәрежелі диплом",
+        "ru": "Диплом III степени республиканской олимпиады ҚБО (ЕМН, 2026–2027)",
+        "en": "3rd Degree Diploma at the National QBO STEM Olympiad (2026–2027)"
+      },
+      "description": {
+        "kk": "«Қазақстан Білім олимпиадасы», жаратылыстану-математикалық бағыт.",
+        "ru": "«Қазақстан Білім олимпиадасы», естественно-математическое направление.",
+        "en": "Kazakhstan Knowledge Olympiad, STEM track."
+      },
+      "year": 2026,
+      "verification": "author_supplied",
+      "enabled": true
+    },
+    {
+      "photo": "/static/assets/photos/ach_informatics.jpg",
+      "tier": "regional",
+      "featured": false,
+      "category": {
+        "kk": "Жетістік",
+        "ru": "Достижение",
+        "en": "Achievement"
+      },
+      "title": {
+        "kk": "Республикалық олимпиаданың облыстық кезеңі — информатикадан II дәрежелі диплом",
+        "ru": "Диплом II степени областного этапа республиканской олимпиады по информатике",
+        "en": "2nd Degree Diploma at the regional stage of the National Informatics Olympiad"
+      },
+      "description": {
+        "kk": "Информатика пәні бойынша облыстық кезеңнің жүлдегері.",
+        "ru": "Призёр областного этапа по информатике.",
+        "en": "Regional-stage informatics medalist."
+      },
+      "year": 2026,
+      "verification": "author_supplied",
+      "enabled": true
+    },
+    {
+      "photo": "/static/assets/photos/ach_linguistics.jpg",
+      "tier": "national",
+      "featured": false,
+      "category": {
+        "kk": "Жетістік",
+        "ru": "Достижение",
+        "en": "Achievement"
+      },
+      "title": {
+        "kk": "Kazakhstan Open Linguistics Olympiad 2026 — абсолютті 1-орын",
+        "ru": "Абсолютное 1-е место Kazakhstan Open Linguistics Olympiad 2026",
+        "en": "Overall 1st place at Kazakhstan Open Linguistics Olympiad 2026"
+      },
+      "description": {
+        "kk": "Лингвистика олимпиадасының абсолютті жеңімпазы.",
+        "ru": "Абсолютный победитель лингвистической олимпиады.",
+        "en": "Overall linguistics olympiad winner."
+      },
+      "year": 2026,
+      "verification": "author_supplied",
+      "enabled": true
+    },
+    {
+      "photo": "/static/assets/photos/ach_fibonacci.jpg",
+      "tier": "international",
+      "featured": false,
+      "category": {
+        "kk": "Жетістік",
+        "ru": "Достижение",
+        "en": "Achievement"
+      },
+      "title": {
+        "kk": "International Fibonacci Olympiad (2025) — финалист",
+        "ru": "Финалист International Fibonacci Olympiad (2025)",
+        "en": "International Fibonacci Olympiad (2025) finalist"
+      },
+      "description": {
+        "kk": "International Fibonacci Olympiad финалына қатысу.",
+        "ru": "Выход в финал International Fibonacci Olympiad.",
+        "en": "Qualified for the International Fibonacci Olympiad final."
+      },
+      "year": 2025,
+      "verification": "author_supplied",
+      "enabled": true
+    },
+    {
+      "photo": "/static/assets/photos/ach_flex.jpg",
+      "tier": "international",
+      "featured": false,
+      "category": {
+        "kk": "Жетістік",
+        "ru": "Достижение",
+        "en": "Achievement"
+      },
+      "title": {
+        "kk": "FLEX бағдарламасының жартылай финалисті",
+        "ru": "Полуфиналист программы FLEX",
+        "en": "FLEX Program semifinalist"
+      },
+      "description": {
+        "kk": "FLEX бағдарламасының жартылай финалына өту.",
+        "ru": "Выход в полуфинал программы FLEX.",
+        "en": "Qualified for the FLEX Program semifinal."
+      },
+      "year": 2026,
+      "verification": "author_supplied",
+      "enabled": true
+    },
+    {
+      "photo": "/static/assets/photos/ach_freedom250.jpg",
+      "tier": "international",
+      "featured": false,
+      "category": {
+        "kk": "Жетістік",
+        "ru": "Достижение",
+        "en": "Achievement"
+      },
+      "title": {
+        "kk": "Freedom 250: Kazakhstan Youth Leadership Camp (2026) қатысушысы",
+        "ru": "Участник Freedom 250: Kazakhstan Youth Leadership Camp (2026)",
+        "en": "Freedom 250: Kazakhstan Youth Leadership Camp (2026) participant"
+      },
+      "description": {
+        "kk": "Жастар көшбасшылығы бағдарламасына қатысу.",
+        "ru": "Участие в программе молодёжного лидерства.",
+        "en": "Participated in the youth leadership program."
+      },
+      "year": 2026,
+      "verification": "author_supplied",
+      "enabled": true
+    },
+    {
+      "photo": "/static/assets/photos/ach_small_homeland.jpg",
+      "tier": "national",
+      "featured": false,
+      "category": {
+        "kk": "Жетістік",
+        "ru": "Достижение",
+        "en": "Achievement"
+      },
+      "title": {
+        "kk": "IX республикалық «Менің Шағын Отаным» байқауы — III дәрежелі диплом",
+        "ru": "Диплом III степени IX республиканского конкурса «Менің Шағын Отаным»",
+        "en": "3rd Degree Diploma at the 9th National 'My Small Homeland' contest"
+      },
+      "description": {
+        "kk": "Республикалық байқаудың жүлдегері.",
+        "ru": "Призёр республиканского конкурса.",
+        "en": "National contest medalist."
+      },
+      "year": 2026,
+      "verification": "author_supplied",
+      "enabled": true
+    }
+  ],
+  "media": [
+    {
+      "source": "YouTube",
+      "date": "2026",
+      "type": {
+        "kk": "Бейнематериал",
+        "ru": "Видео",
+        "en": "Video"
+      },
+      "title": {
+        "kk": "TUSIN туралы бейнематериал",
+        "ru": "Видеоматериал о TUSIN",
+        "en": "A video about TUSIN"
+      },
+      "description": {
+        "kk": "Жоба туралы бейнежазбаны бастапқы жарияланымнан көріңіз.",
+        "ru": "Посмотрите видео о проекте в первоисточнике.",
+        "en": "Watch the project video in its original publication."
+      },
+      "url": "https://www.youtube.com/watch?v=bFjdX92SFps",
+      "image": "/static/assets/media/media_1.jpg"
+    },
+    {
+      "source": "KÓKSHE · YouTube",
+      "date": "17.09.2026",
+      "type": {
+        "kk": "Телерепортаж",
+        "ru": "Телерепортаж",
+        "en": "TV report"
+      },
+      "title": {
+        "kk": "Оқушы TUSIN жобасын әзірледі",
+        "ru": "Школьник разработал проект «Tusin»",
+        "en": "A school student develops TUSIN"
+      },
+      "description": {
+        "kk": "KÓKSHE телеарнасының TUSIN жобасы туралы репортажы.",
+        "ru": "Репортаж телеканала KÓKSHE о проекте TUSIN.",
+        "en": "KÓKSHE television report about TUSIN."
+      },
+      "url": "https://www.youtube.com/watch?v=nf5uvAnrzEc",
+      "image": "/static/assets/media/media_2.jpg"
+    },
+    {
+      "source": "The Times of Central Asia",
+      "date": "16.10.2026",
+      "type": {
+        "kk": "Сұхбат",
+        "ru": "Интервью",
+        "en": "Interview"
+      },
+      "title": {
+        "kk": "Қазақстандық жасөспірім ым тілінің AI-аудармашысын әзірлеуде",
+        "ru": "Школьник из Казахстана разрабатывает AI-переводчик жестового языка",
+        "en": "Teen in Kazakhstan Develops AI Sign Language Translator"
+      },
+      "description": {
+        "kk": "Санжармен TUSIN идеясы, ым тілі және жобаның дамуы туралы сұхбат.",
+        "ru": "Интервью с Санжаром об идее TUSIN, жестовом языке и развитии проекта.",
+        "en": "An interview with Sanzhar about TUSIN, sign language, and the project’s development."
+      },
+      "url": "https://timesca.com/kazakh-student-ai-sign-language-translator/",
+      "image": "/static/assets/media/media_3.jpg",
+      "provided_url": "https://www.youtube.com/watch?v=nf5uvAnrzEc",
+      "url_note": "Corrected to the publisher’s article; the supplied URL duplicated the KOKSHE video."
+    },
+    {
+      "source": "Almaty TV",
+      "date": "2026",
+      "type": {
+        "kk": "Мақала және бейне",
+        "ru": "Статья и видео",
+        "en": "Article and video"
+      },
+      "title": {
+        "kk": "Идеядан стартапқа: көкшетаулық оқушының AI-аудармашысы",
+        "ru": "Из идеи в стартап: школьник из Кокшетау создал ИИ-переводчик жестового языка",
+        "en": "From idea to startup: a Kokshetau student’s AI sign-language translator"
+      },
+      "description": {
+        "kk": "TUSIN платформасы және Startup Orda 2.0 бағдарламасындағы жеңісі туралы.",
+        "ru": "Материал о платформе TUSIN и победе в Startup Orda 2.0.",
+        "en": "A report about TUSIN and its Startup Orda 2.0 win."
+      },
+      "url": "https://almaty.tv/ru/news/obschestvo/iz-idei-v-startap-skol-nik-iz-koksetau-sozdal-ii-perevodcik-zestovogo-azyka",
+      "image": "/static/assets/media/media_4.jpg"
+    },
+    {
+      "source": "YouTube",
+      "date": "2026",
+      "type": {
+        "kk": "Бейнематериал",
+        "ru": "Видео",
+        "en": "Video"
+      },
+      "title": {
+        "kk": "TUSIN: жоба туралы бейнематериал",
+        "ru": "TUSIN: видео о проекте",
+        "en": "TUSIN: a project video"
+      },
+      "description": {
+        "kk": "TUSIN туралы тағы бір бейнематериалды YouTube арнасынан ашыңыз.",
+        "ru": "Откройте ещё один видеоматериал о TUSIN на YouTube.",
+        "en": "Open another video about TUSIN on YouTube."
+      },
+      "url": "https://www.youtube.com/watch?v=jjC9LkKn0ZQ&t=1s",
+      "image": "/static/assets/media/media_5.jpg"
+    }
+  ],
+  "contacts": {
+    "email": "sanzhar.yerezhepov@mail.ru",
+    "phone": "+7 (708) 109-16-72",
+    "instagram": "https://instagram.com/_amanzholov1ch_",
+    "instagram_label": "@_amanzholov1ch_",
+    "telegram": "https://t.me/amanzholov1ch",
+    "telegram_label": "@amanzholov1ch"
+  },
+  "editor_notes": {
+    "kk": "Жетістіктер туралы ақпаратты автор ұсынған. Фотолар мен байланыс деректерін автор өзгерте алады.",
+    "ru": "Сведения о достижениях предоставлены автором. Фото и контакты можно редактировать в этом файле.",
+    "en": "Achievement details are supplied by the author. Photos and contacts can be edited in this file."
+  }
+}

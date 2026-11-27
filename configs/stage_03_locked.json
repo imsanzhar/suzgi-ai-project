@@ -1,0 +1,231 @@
+{
+  "version": "3.0.0",
+  "seed": 42,
+  "external_test": "CLOSED",
+  "n": 8019,
+  "outer_folds": 5,
+  "inner_folds": 2,
+  "build_select_cal": [
+    0.75,
+    0.125,
+    0.125
+  ],
+  "bootstrap": 1000,
+  "selection": "AP within 0.005 of max, AUC within 0.005 of max among these, then minimum Brier",
+  "calibration_selection": "minimum Brier (tolerance 1e-4), then ECE; sigmoid/isotonic only",
+  "plans": {
+    "basic": {
+      "original": [
+        "age_years",
+        "sex_female",
+        "bmi_kg_m2",
+        "sbp_mean_mmhg",
+        "dbp_mean_mmhg"
+      ],
+      "indices": [
+        "pulse_pressure"
+      ],
+      "inputs": [
+        "age_years",
+        "sex_female",
+        "bmi_kg_m2",
+        "sbp_mean_mmhg",
+        "dbp_mean_mmhg"
+      ]
+    },
+    "cbc": {
+      "original": [
+        "age_years",
+        "sex_female",
+        "bmi_kg_m2",
+        "sbp_mean_mmhg",
+        "dbp_mean_mmhg",
+        "hgb_g_l",
+        "rbc_10e12_l",
+        "wbc_10e9_l",
+        "plt_10e9_l",
+        "hct_pct",
+        "mcv_fl",
+        "mch_pg",
+        "rdw_pct"
+      ],
+      "indices": [
+        "pulse_pressure",
+        "NLR",
+        "PLR",
+        "SII"
+      ],
+      "inputs": [
+        "age_years",
+        "sex_female",
+        "bmi_kg_m2",
+        "sbp_mean_mmhg",
+        "dbp_mean_mmhg",
+        "hgb_g_l",
+        "rbc_10e12_l",
+        "wbc_10e9_l",
+        "plt_10e9_l",
+        "hct_pct",
+        "mcv_fl",
+        "mch_pg",
+        "rdw_pct",
+        "LBDNENO",
+        "LBDLYMNO"
+      ]
+    },
+    "extended": {
+      "original": [
+        "age_years",
+        "sex_female",
+        "bmi_kg_m2",
+        "sbp_mean_mmhg",
+        "dbp_mean_mmhg",
+        "hgb_g_l",
+        "rbc_10e12_l",
+        "wbc_10e9_l",
+        "plt_10e9_l",
+        "hct_pct",
+        "mcv_fl",
+        "mch_pg",
+        "rdw_pct",
+        "hba1c_pct",
+        "glucose_mmol_l",
+        "total_chol_mmol_l",
+        "triglycerides_mmol_l",
+        "serum_albumin_g_l"
+      ],
+      "indices": [
+        "pulse_pressure",
+        "NLR",
+        "PLR",
+        "SII",
+        "TyG"
+      ],
+      "inputs": [
+        "age_years",
+        "sex_female",
+        "bmi_kg_m2",
+        "sbp_mean_mmhg",
+        "dbp_mean_mmhg",
+        "hgb_g_l",
+        "rbc_10e12_l",
+        "wbc_10e9_l",
+        "plt_10e9_l",
+        "hct_pct",
+        "mcv_fl",
+        "mch_pg",
+        "rdw_pct",
+        "hba1c_pct",
+        "glucose_mmol_l",
+        "total_chol_mmol_l",
+        "triglycerides_mmol_l",
+        "serum_albumin_g_l",
+        "LBDNENO",
+        "LBDLYMNO"
+      ]
+    }
+  },
+  "stage2_best": {
+    "target_a_signal__basic": {
+      "phase": "tuned",
+      "model": "LogisticRegression",
+      "pr_auc": 0.4149,
+      "roc_auc": 0.742,
+      "brier_score": 0.1287
+    },
+    "target_a_signal__cbc": {
+      "phase": "tuned",
+      "model": "CatBoost",
+      "pr_auc": 0.4531,
+      "roc_auc": 0.766,
+      "brier_score": 0.185
+    },
+    "target_a_signal__extended": {
+      "phase": "tuned",
+      "model": "CatBoost",
+      "pr_auc": 0.5106,
+      "roc_auc": 0.7905,
+      "brier_score": 0.1729
+    },
+    "target_b_acr30__basic": {
+      "phase": "tuned",
+      "model": "LogisticRegression",
+      "pr_auc": 0.2862,
+      "roc_auc": 0.6881,
+      "brier_score": 0.1086
+    },
+    "target_b_acr30__cbc": {
+      "phase": "tuned",
+      "model": "CatBoost",
+      "pr_auc": 0.3013,
+      "roc_auc": 0.7155,
+      "brier_score": 0.1984
+    },
+    "target_b_acr30__extended": {
+      "phase": "tuned",
+      "model": "XGBoost",
+      "pr_auc": 0.3953,
+      "roc_auc": 0.7576,
+      "brier_score": 0.0996
+    }
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "catboost": "1.2.10",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.7.0",
+    "shap": "0.51.0",
+    "openpyxl": "3.1.5"
+  },
+  "input_files": [
+    {
+      "path": "D:\\ga_suzgi\\outputs\\stage_01\\protocol_locked.json",
+      "sha256": "74c1bec4fc55f01e0fab613f290f1d4ca2ea8d2e5d0819d935bc1fe3ac52321b"
+    },
+    {
+      "path": "D:\\ga_suzgi\\data\\processed\\nhanes_2017_2020_prepared.csv",
+      "sha256": "1fd89447749683f0297131d7aaf767b62a25078c38e87033bf16d1c49dc9806d"
+    },
+    {
+      "path": "D:\\ga_suzgi\\splits\\nhanes_2017_2020_folds.csv",
+      "sha256": "ec7e0f1a13e99fba8891f95ba5318080138826e3022418c7766724b68078235d"
+    },
+    {
+      "path": "D:\\ga_suzgi\\outputs\\stage_02\\best_tuned_params.json",
+      "sha256": "605e950ba9d31844bf08953a254ce25bff7c84e4184692eb485f168b79e1787e"
+    },
+    {
+      "path": "D:\\ga_suzgi\\outputs\\stage_02\\all_models_metrics_oof.csv",
+      "sha256": "c28d1ef6d861f4bb9eb1fd9170755919574f9059e676afdf8818a7ac190de954"
+    },
+    {
+      "path": "D:\\ga_suzgi\\outputs\\stage_02\\oof_predictions\\oof_target_a_signal.csv",
+      "sha256": "4404667ca247b24b21cd4ce031b2082715e42a7732d87c08bf8f8543e02b39df"
+    },
+    {
+      "path": "D:\\ga_suzgi\\outputs\\stage_02\\oof_predictions\\oof_target_b_acr30.csv",
+      "sha256": "9ac7083822ae9532fbee27c0ed9e3c93cc3b015cd375e7d77f32367f8b9aa43d"
+    },
+    {
+      "path": "D:\\ga_suzgi\\data\\raw\\nhanes_2017_2020\\P_CBC.xpt",
+      "sha256": "8a910eacc0fad8d3b817bb01699c5d90761c60be3b2daaaf025396b58de96ef8"
+    }
+  ],
+  "notes": [
+    "Лейкоформула загружена из локального P_CBC.xpt: LBDNENO, LBDLYMNO",
+    "AIP недоступен: HDL отсутствует. P_BIOPRO не содержит HDL. Загрузок сети нет.",
+    "TyG — математический признак из биохимии; статус натощак не подтверждён. Клинические пороги TyG не применяются.",
+    "Если добавлена лейкоформула/HDL, сравнение с Этапом 2 включает новые измерения, а не только новые формулы.",
+    "AIP реализован по заданной формуле в мг/дл. Опубликованный молярный AIP отличается постоянным сдвигом; его клинические пороги здесь не применяются."
+  ],
+  "resources": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu_count": 16,
+    "workers": 2,
+    "threads_per_model": 2
+  },
+  "limitation": "Stage-2 parameters and baseline identities selected on same development folds; conditional exploratory OOF only."
+}
