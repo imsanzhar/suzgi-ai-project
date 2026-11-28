@@ -1,0 +1,14 @@
+[
+  {
+    "feature_set": "full",
+    "file": "outputs\\stage_04\\frozen_full.joblib",
+    "bytes": 10549609,
+    "sha256": "d4708b44e50414b535dbbae63533c82efaf85f6747801c6877927d1e4a8c1893"
+  },
+  {
+    "feature_set": "lite",
+    "file": "outputs\\stage_04\\frozen_lite.joblib",
+    "bytes": 5816690,
+    "sha256": "f0d4ef4861a02c337d9d61c1fd2d5e2f040dcf802169d87a63f401eb3fe54824"
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "target": "target_a_signal",
+    "feature_set": "basic",
+    "path": "models\\stage_03\\frozen_target_a_signal__basic.joblib",
+    "sha256": "b0dbe537a2d826e7b8ea6ef0fb1b69f7fab25ae00b28daa6b13d6f15b3041f1f",
+    "bytes": 13533617,
+    "thresholds": {
+      "se85": 0.09772727272727272,
+      "youden": 0.15925347771294054,
+      "f1": 0.19788185567227945,
+      "top20": 0.2554410080183276,
+      "top10": 0.4104209571649824,
+      "fixed05": 0.5
+    },
+    "winner_per_fold": [
+      "Weighted Blending",
+      "XGBoost",
+      "XGBoost",
+      "Weighted Blending",
+      "XGBoost"
+    ]
+  },
+  {
+    "target": "target_a_signal",
+    "feature_set": "cbc",
+    "path": "models\\stage_03\\frozen_target_a_signal__cbc.joblib",
+    "sha256": "013abf4acf86e5b1986718fcbb4e8aded25da050ce30b616b21d47cb4d0ac26f",
+    "bytes": 15357335,
+    "thresholds": {
+      "se85": 0.10058687704267388,
+      "youden": 0.17735906872208654,
+      "f1": 0.1939388137436422,
+      "top20": 0.2495468141672688,
+      "top10": 0.42100613190700137,
+      "fixed05": 0.5
+    },
+    "winner_per_fold": [
+      "GradientBoosting",
+      "OOF Stacking C=1",
+      "Baseline matched",
+      "OOF Stacking C=1",
+      "GradientBoosting"
+    ]
+  },
+  {
+    "target": "target_a_signal",
+    "feature_set": "extended",
+    "path": "models\\stage_03\\frozen_target_a_signal__extended.joblib",
+    "sha256": "47c59562714da8560a2b1548cf900ecca751122e5f5b9d50e13901c1f999aeb5",
+    "bytes": 22699577,
+    "thresholds": {
+      "se85": 0.10227272727272727,
+      "youden": 0.17457997849765347,
+      "f1": 0.21938890038125272,
+      "top20": 0.32007575757575757,
+      "top10": 0.4451219512195122,
+      "fixed05": 0.5
+    },
+    "winner_per_fold": [
+      "XGBoost",
+      "XGBoost",
+      "LightGBM",
+      "OOF Stacking C=1",
+      "OOF Stacking C=1"
+    ]
+  },
+  {
+    "target": "target_b_acr30",
+    "feature_set": "basic",
+    "path": "models\\stage_03\\frozen_target_b_acr30__basic.joblib",
+    "sha256": "6f29a367842d625d9648abaecdafc5ccd353cbe13f781c3b483d421ce2d2f91b",
+    "bytes": 13598062,
+    "thresholds": {
+      "se85": 0.08628182708878636,
+      "youden": 0.12751889869740599,
+      "f1": 0.13793004461473712,
+      "top20": 0.1726634041133221,
+      "top10": 0.23698630937535012,
+      "fixed05": 0.5
+    },
+    "winner_per_fold": [
+      "Baseline matched",
+      "Weighted Blending",
+      "LogisticRegression",
+      "Weighted Blending",
+      "ExtraTrees"
+    ]
+  },
+  {
+    "target": "target_b_acr30",
+    "feature_set": "cbc",
+    "path": "models\\stage_03\\frozen_target_b_acr30__cbc.joblib",
+    "sha256": "9e47b2854ca0f5f4af80089a309e88290b175e5de47875b242c4848029e64891",
+    "bytes": 17336692,
+    "thresholds": {
+      "se85": 0.08650221657854829,
+      "youden": 0.14514710109607026,
+      "f1": 0.1762612329259059,
+      "top20": 0.19372886674773446,
+      "top10": 0.2647650995212746,
+      "fixed05": 0.5
+    },
+    "winner_per_fold": [
+      "LogisticRegression",
+      "ExtraTrees",
+      "ExtraTrees",
+      "CatBoost",
+      "OOF Stacking C=1"
+    ]
+  },
+  {
+    "target": "target_b_acr30",
+    "feature_set": "extended",
+    "path": "models\\stage_03\\frozen_target_b_acr30__extended.joblib",
+    "sha256": "b330e7d35b8bd5beca5eac89d2c0a8b1ec29c62cbf0f0017a207e0cedb7a4059",
+    "bytes": 19212234,
+    "thresholds": {
+      "se85": 0.07732254325974106,
+      "youden": 0.11645793918911312,
+      "f1": 0.1444928387146056,
+      "top20": 0.15362318840579708,
+      "top10": 0.26941592229442257,
+      "fixed05": 0.5
+    },
+    "winner_per_fold": [
+      "Baseline matched",
+      "Baseline matched",
+      "CatBoost",
+      "XGBoost",
+      "Baseline matched"
+    ]
+  }
+]
