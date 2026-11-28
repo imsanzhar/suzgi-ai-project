@@ -1,8 +1,11 @@
 """Read-only inference. No fitting, cohort loading, or external-test access."""
 from __future__ import annotations
 import copy
+import csv
+import numbers
+import os
+import subprocess
 import hashlib
-import importlib.util
 import json
 import math
 import re
@@ -11,10 +14,6 @@ import threading
 import time
 from collections import OrderedDict
 from pathlib import Path, PureWindowsPath
-import joblib
-import numpy as np
-import pandas as pd
-from threadpoolctl import threadpool_limits
 
 TARGETS = ('target_a_signal', 'target_b_acr30')
 SETS = ('basic', 'cbc', 'extended')
@@ -64,9 +63,25 @@ def sha(path):
 def scalar_json(value):
     if isinstance(value,dict):return {str(k):scalar_json(v) for k,v in value.items()}
     if isinstance(value,(list,tuple)):return [scalar_json(v) for v in value]
-    if isinstance(value,np.generic):value=value.item()
-    if isinstance(value,float) and not math.isfinite(value):return None
+    if isinstance(value,numbers.Integral):return int(value) if not isinstance(value,bool) else value
+    if isinstance(value,numbers.Real):return float(value) if math.isfinite(value) else None
     return value
+
+def csv_records(path,limit=None):
+    def cell(value):
+        if value is None or value.strip().lower() in ('','nan','na','null'):return None
+        if re.fullmatch(r'[-+]?\d+',value):return int(value)
+        if re.fullmatch(r'[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?',value):
+            v=float(value);return v if math.isfinite(v) else None
+        return value
+    with Path(path).open(encoding='utf-8-sig',newline='') as stream:
+        reader=csv.DictReader(stream)
+        columns=list(reader.fieldnames or []);rows=[];count=0
+        for record in reader:
+            count+=1
+            if limit is None or len(rows)<limit:
+                rows.append({k:cell(v) for k,v in record.items() if k is not None})
+    return columns,rows,count
 
 class ModelService:
     def __init__(self,root):
@@ -78,29 +93,8 @@ class ModelService:
         if isinstance(self.manifest3,dict):self.manifest3=self.manifest3.get('models',[])
         if isinstance(self.manifest4,dict):self.manifest4=self.manifest4.get('models',[])
         self.columns={**{s:self.config3.get('plans',{}).get(s,{}).get('inputs',v) for s,v in [('basic',BASIC),('cbc',CBC+['LBDNENO','LBDLYMNO']),('extended',EXTENDED+['LBDNENO','LBDLYMNO'])]},**{s:self.config4.get('features',{}).get(s,v) for s,v in [('full',FULL),('lite',LITE)]}}
+        self.verified_predictions={};self.worker_stats={}
         self._load()
-        # Warm only published synthetic examples: no training or cohort access.
-        # This makes one-click presentation cases immediate after server startup.
-        for module,sets,presets in [('screening',SETS,SCREEN_PRESETS),('progression',('full','lite'),ROUTE_PRESETS)]:
-            for feature_set in sets:
-                ready=all(t+'__'+feature_set in self.models for t in TARGETS) if module=='screening' else feature_set in self.models
-                if not ready:continue
-                for example in presets:
-                    if not all(c in example for c in self.columns[feature_set]):continue
-                    try:self.predict(module,{'feature_set':feature_set,'features':{c:example[c] for c in self.columns[feature_set]}})
-                    except Exception:pass
-
-    def _module(self,name,candidates):
-        if name in sys.modules:return
-        for path in candidates:
-            if path.is_file():
-                spec=importlib.util.spec_from_file_location(name,path);module=importlib.util.module_from_spec(spec)
-                sys.modules[name]=module
-                try:spec.loader.exec_module(module)
-                except Exception:
-                    sys.modules.pop(name,None);raise
-                return
-        raise FileNotFoundError('source_module_missing: '+name)
 
     def _safe(self,relative):
         parts=PureWindowsPath(str(relative)).parts
@@ -119,51 +113,82 @@ class ModelService:
                 if replay:expected=replay.get('sha256')
             if not expected:raise ValueError('model_checksum_missing')
             if sha(path)!=expected:raise ValueError('model_checksum_mismatch')
-            # Only trusted project artifacts may be deserialized; no file upload endpoint.
-            model=joblib.load(path)
-            if not callable(getattr(model,'predict_proba',None)):raise ValueError('invalid_model_interface')
-            if len(getattr(model,'folds',[]))!=5:raise ValueError('five_folds_required')
-            if stage==3:
-                thresholds=getattr(model,'thresholds',None)
-                if not thresholds or not {'se85','youden','top20'}.issubset(thresholds):raise ValueError('frozen_thresholds_missing')
-                if record.get('thresholds') and any(abs(float(v)-float(thresholds.get(k,-1)))>1e-12 for k,v in record['thresholds'].items()):raise ValueError('threshold_manifest_mismatch')
-            else:
-                for fold in model.folds:
-                    cuts=fold.cuts[fold.selected]
-                    if len(cuts)!=2 or not 0<=cuts[0]<=cuts[1]<=1:raise ValueError('frozen_risk_cuts_missing')
-            self.models[key]=model;self.origins[key]={'file':str(path.relative_to(self.root)).replace('\\','/'),'sha256':expected}
+            filename=str(path.relative_to(self.root)).replace('\\','/')
+            self.models[key]={'file':filename,'sha256':expected,'stage':stage,
+                              'thresholds':record.get('thresholds',{})}
+            self.origins[key]={'file':filename,'sha256':expected}
         except Exception as exc:self.errors[key]=str(exc)[:240]
 
     def _load(self):
+        # Verify files without unpickling or importing scientific libraries.
+        worker=Path(__file__).with_name('inference_worker.py')
         for stage,module in [(3,'stage_03_ensembles_fe'),(4,'stage_04_ckd_route')]:
-            try:
-                self._module(module,[self.root/'src'/f'{module}.py',self.root/f'{module}.py',self.root/f'outputs/stage_05/cache/source/{module}.py'])
-            except Exception as exc:
-                for key in ([t+'__'+s for t in TARGETS for s in SETS] if stage==3 else ['full','lite']):self.errors[key]=str(exc)[:240]
+            keys=[t+'__'+s for t in TARGETS for s in SETS] if stage==3 else ['full','lite']
+            if not worker.is_file() or not any(p.is_file() for p in
+                    [self.root/'src'/f'{module}.py',self.root/f'{module}.py']):
+                for key in keys:self.errors[key]='inference_worker_or_source_missing'
                 continue
             if stage==3:
-                replay_paths=[self.root/'src/stage_05_external_validation.py',self.root/'stage_05_external_validation.py']
-                if any(p.is_file() for p in replay_paths):
-                    try:self._module('stage_05_external_validation',replay_paths)
-                    except Exception:pass
                 for t in TARGETS:
                     for s in SETS:
-                        key=t+'__'+s;rec=next((r for r in self.manifest3 if r.get('target')==t and r.get('feature_set')==s),{})
-                        candidates=[self._safe(rec['path'])] if rec.get('path') else []
-                        candidates += [self.root/f'models/stage_03/frozen_{key}.joblib',self.root/f'outputs/stage_03/frozen_{key}.joblib',self.root/f'outputs/stage_05/cache/models/{key}.joblib']
-                        self._one(key,candidates,rec,3)
+                        key=t+'__'+s
+                        rec=next((r for r in self.manifest3 if r.get('target')==t and r.get('feature_set')==s),{})
+                        try:
+                            candidates=[self._safe(rec['path'])] if rec.get('path') else []
+                            candidates += [self.root/f'models/stage_03/frozen_{key}.joblib',self.root/f'outputs/stage_03/frozen_{key}.joblib',self.root/f'outputs/stage_05/cache/models/{key}.joblib']
+                            self._one(key,candidates,rec,3)
+                        except Exception as exc:self.errors[key]=str(exc)[:240]
             else:
                 for s in ['full','lite']:
                     rec=next((r for r in self.manifest4 if r.get('feature_set')==s),{})
-                    candidates=[self._safe(rec.get('file',f'outputs/stage_04/frozen_{s}.joblib'))]
-                    self._one(s,candidates,rec,4)
+                    try:self._one(s,[self._safe(rec.get('file',f'outputs/stage_04/frozen_{s}.joblib'))],rec,4)
+                    except Exception as exc:self.errors[s]=str(exc)[:240]
+
+    def _run(self,key,s,rows):
+        descriptor=self._get(key)
+        request={**descriptor,'root':str(self.root),'feature_set':s,
+                 'columns':self.columns[s],'rows':rows}
+        if descriptor['stage']==3:request['target']=key.rsplit('__',1)[0]
+        env=os.environ.copy()
+        for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS',
+                  'NUMEXPR_NUM_THREADS','VECLIB_MAXIMUM_THREADS'):env[k]='1'
+        try:
+            timeout=float(os.environ.get('SUZGI_INFERENCE_TIMEOUT','150'))
+            process=subprocess.run([sys.executable,'-u',str(Path(__file__).with_name('inference_worker.py'))],
+                input=json.dumps(request,ensure_ascii=False),text=True,encoding='utf-8',
+                stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env,timeout=timeout)
+            if not process.stdout.strip():
+                raise RuntimeError('worker_exit_'+str(process.returncode)+': '+process.stderr[-180:])
+            result=json.loads(process.stdout)
+            if process.returncode or result.get('error'):
+                detail=result.get('detail') or 'inference_worker_failed'
+                raise RuntimeError(str(detail))
+            values=result.get('probabilities')
+            if not isinstance(values,list) or len(values)!=len(rows) or any(
+                not isinstance(v,(int,float)) or not math.isfinite(v) or not 0<=v<=1 for v in values):
+                raise ValueError('invalid_model_output')
+            self.verified_predictions[key]=True
+            self.worker_stats[key]={'peak_rss_mb':result.get('worker_peak_rss_mb'),'source':result.get('source')}
+            self.errors.pop(key,None)
+            return result
+        except subprocess.TimeoutExpired:
+            self.errors[key]='inference_timeout';raise APIError('inference_failed',503)
+        except Exception as exc:
+            # Keep actionable details in /api/health, never fabricate a probability.
+            self.errors[key]=('inference_worker_error: '+str(exc))[:240]
+            raise APIError('inference_failed',503) from exc
 
     def schema(self):
         return {'fields':SPECS,'columns':self.columns,'presets':{'screening':SCREEN_PRESETS,'progression':ROUTE_PRESETS}}
 
     def health(self):
         ready={s:all(t+'__'+s in self.models for t in TARGETS) for s in SETS}
-        return {'status':'ready' if len(self.models)==8 else 'partial' if self.models else 'artifacts_required','screening':ready,'progression':{s:s in self.models for s in ['full','lite']},'models_loaded':len(self.models),'models_expected':8,'training_enabled':False,'external_cohort_access':False,'diagnostics':self.errors,'provenance':self.origins}
+        return {'status':'ready_on_demand' if len(self.models)==8 else 'partial' if self.models else 'artifacts_required',
+                'screening':ready,'progression':{s:s in self.models for s in ['full','lite']},
+                'models_loaded':0,'models_available':len(self.models),'models_expected':8,
+                'loading_mode':'isolated_on_demand','training_enabled':False,
+                'external_cohort_access':False,'diagnostics':dict(self.errors),'provenance':self.origins,
+                'inference_verified':dict(self.verified_predictions),'last_worker_memory':dict(self.worker_stats)}
 
     def validate(self,module,body):
         if not isinstance(body,dict):raise APIError('invalid_request')
@@ -192,25 +217,25 @@ class ModelService:
         return self.models[key]
 
     def _compute(self,module,s,vals):
-        frame=pd.DataFrame([vals],columns=self.columns[s]);start=time.perf_counter()
-        with threadpool_limits(limits=1):
-            if module=='screening':
-                results=[]
-                for t in TARGETS:
-                    model=self._get(t+'__'+s);p=float(model.predict_proba(frame)[0,1])
-                    if not math.isfinite(p) or not 0<=p<=1:raise APIError('invalid_model_output',503)
-                    results.append({'target':t,'probability':p,'thresholds':[{'mode':k,'threshold':float(v),'positive':p>=v} for k,v in model.thresholds.items()]})
-                return {'module':module,'feature_set':s,'results':results,'elapsed_ms':round((time.perf_counter()-start)*1000,2),'method':'mean_of_five_calibrated_folds'}
-            model=self._get(s)
-            foldp=np.array([float(f.probability(frame)[0]) for f in model.folds])
-            if not np.all(np.isfinite(foldp)) or np.any((foldp<0)|(foldp>1)):raise APIError('invalid_model_output',503)
-            rows=[]
-            for f,p in zip(model.folds,foldp):
-                cuts=[float(v) for v in f.cuts[f.selected]]
-                rows.append({'probability':float(p),'cuts':cuts,'group':int(np.searchsorted(cuts,p,side='left')),'thresholds':{k:float(v) for k,v in f.thresholds[f.selected].items()}})
-            counts=np.bincount([r['group'] for r in rows],minlength=3)
-            group=int(np.flatnonzero(counts==counts.max())[-1])
-            return {'module':module,'feature_set':s,'probability':float(foldp.mean()),'group':group,'folds':rows,'category_method':'frozen_fold_tertiles_majority_ties_higher','category_validation':'interface_summary_not_new_validated_global_cutoff','elapsed_ms':round((time.perf_counter()-start)*1000,2),'method':'mean_of_five_calibrated_folds'}
+        start=time.perf_counter()
+        if module=='screening':
+            results=[]
+            for target in TARGETS:
+                result=self._run(target+'__'+s,s,[vals]);p=result['probabilities'][0]
+                results.append({'target':target,'probability':p,'thresholds':[
+                    {'mode':k,'threshold':float(v),'positive':p>=v} for k,v in result['thresholds'].items()]})
+            return {'module':module,'feature_set':s,'results':results,
+                    'elapsed_ms':round((time.perf_counter()-start)*1000,2),'method':'mean_of_five_calibrated_folds'}
+        result=self._run(s,s,[vals]);rows=[]
+        for fold in result['folds']:
+            rows.append({'probability':fold['probabilities'][0],'cuts':fold['cuts'],
+                         'group':fold['groups'][0],'thresholds':fold['thresholds']})
+        counts=[sum(row['group']==g for row in rows) for g in range(3)]
+        group=max(range(3),key=lambda g:(counts[g],g))
+        return {'module':module,'feature_set':s,'probability':result['probabilities'][0],
+                'group':group,'folds':rows,'category_method':'frozen_fold_tertiles_majority_ties_higher',
+                'category_validation':'interface_summary_not_new_validated_global_cutoff',
+                'elapsed_ms':round((time.perf_counter()-start)*1000,2),'method':'mean_of_five_calibrated_folds'}
 
     def predict(self,module,body):
         started=time.perf_counter()
@@ -223,7 +248,7 @@ class ModelService:
                 return r
             r=self._compute(module,s,vals);r['cache_hit']=False
             self.cache[key]=copy.deepcopy(r)
-            while len(self.cache)>128:self.cache.popitem(last=False)
+            while len(self.cache)>16:self.cache.popitem(last=False)
             return r
 
     def explain(self,module,body):
@@ -232,10 +257,9 @@ class ModelService:
         ref=(SCREEN_PRESETS if module=='screening' else ROUTE_PRESETS)[0]
         cols=self.columns[s]
         rows=[vals]+[{**vals,c:ref[c]} for c in cols]
-        frame=pd.DataFrame(rows,columns=cols)
-        with self.lock,threadpool_limits(limits=1):
+        with self.lock:
             key=('target_b_acr30__'+s) if module=='screening' else s
-            probabilities=np.asarray(self._get(key).predict_proba(frame))[:,1]
+            probabilities=self._run(key,s,rows)['probabilities']
         effects=[{'feature':c,'effect':float(probabilities[0]-probabilities[i+1]),'value':vals[c],'reference':ref[c]} for i,c in enumerate(cols)]
         effects.sort(key=lambda r:abs(r['effect']),reverse=True)
         return {'method':'one_feature_reference_substitution','additive':False,'reference':'illustrative_profile_1_not_cohort_average','target':'target_b_acr30' if module=='screening' else '24_month_progression','probability':float(probabilities[0]),'effects':effects[:10]}
@@ -246,10 +270,11 @@ class ModelService:
         # Source tables, not hardcoded performance claims, are the public record.
         progression=[];p=self.root/'tables_kk/table_04_model_comparison_kk.csv';progression_source=p
         if p.is_file():
-            d=pd.read_csv(p)
+            columns,records,_=csv_records(p)
             need={'Контур','Модель','Өлшем','Баға'}
-            if need.issubset(d.columns):
-                for _,r in d[d['Модель'].eq('Таңдалған және калибрленген рәсім')].iterrows():
+            if need.issubset(columns):
+                for r in records:
+                    if r.get('Модель')!='Таңдалған және калибрленген рәсім':continue
                     metric=str(r['Өлшем']);key='auc' if metric.startswith('ROC-AUC') else 'ap' if metric.startswith('PR-AUC') else 'brier' if 'Брайер' in metric else None
                     if key:progression.append({'feature_set':'lite' if 'Жеңіл' in str(r['Контур']) else 'full','metric':key,'point':r['Баға'],'ci':[r.get('95% ДИ төмен'),r.get('95% ДИ жоғары')]})
         figures=[]

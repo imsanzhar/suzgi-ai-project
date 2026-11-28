@@ -18,8 +18,7 @@ os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
 os.environ.setdefault('MKL_NUM_THREADS','1')
 from flask import Flask, jsonify, render_template, request, send_from_directory
 from werkzeug.exceptions import HTTPException
-from model_service import ModelService, APIError, scalar_json
-import pandas as pd
+from model_service import ModelService, APIError, scalar_json, csv_records
 
 def create_app(root=None, runtime=None):
     app=Flask(__name__)
@@ -87,8 +86,8 @@ def create_app(root=None, runtime=None):
         if not re.fullmatch(r'table_0[345]_[A-Za-z0-9_]+\.csv',name):raise APIError('not_found',404)
         path=project/'tables_kk'/name
         if not path.is_file():raise APIError('not_found',404)
-        d=pd.read_csv(path)
-        return jsonify(scalar_json({'name':name,'columns':d.columns.tolist(),'rows':d.head(1500).to_dict('records'),'total':len(d),'source_language':'kk'}))
+        columns,rows,total=csv_records(path,limit=1500)
+        return jsonify(scalar_json({'name':name,'columns':columns,'rows':rows,'total':total,'source_language':'kk'}))
     @app.post('/api/feedback')
     def feedback():
         body=request.get_json(silent=True)
@@ -112,10 +111,10 @@ def main():
     parser.add_argument('--root',type=Path,default=None);parser.add_argument('--port',type=int,default=8050)
     parser.add_argument('--host',default='127.0.0.1');parser.add_argument('--open-browser',action='store_true')
     args=parser.parse_args()
-    print('Suzgi AI: loading frozen artifacts and warming illustrative profiles (no training)...',flush=True)
+    print('Suzgi AI: verifying frozen artifacts; isolated on-demand inference (no training)...',flush=True)
     app=create_app(args.root)
     readiness=app.extensions['models'].health()
-    print(f"Frozen models connected: {readiness['models_loaded']}/8. Details: /api/health",flush=True)
+    print(f"Frozen artifacts verified: {readiness['models_available']}/8; isolated on-demand inference. Details: /api/health",flush=True)
     if args.open_browser:
         def open_when_ready():
             import urllib.request
