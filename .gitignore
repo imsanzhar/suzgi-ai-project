@@ -1,15 +1,13 @@
-Set-Location "D:\suzgi_site"
-@"
 __pycache__/
 *.py[cod]
-*$py.class
 .venv/
 venv/
 env/
 .env
+.env.*
 *.log
-.DS_Store
-Thumbs.db
-models/
-outputs/
-"@ | Set-Content -Path "D:\suzgi_site\.gitignore" -Encoding UTF8
+*.zip
+web_app/runtime/
+/data/
+/datasets/
+/feedback/
